@@ -19,11 +19,17 @@ data class WalkForwardConfig(
     /** Reject candidates whose training drawdown exceeds this. */
     val maxTrainDrawdownPct: Double = 30.0,
     /** The best candidate must beat this SQN in training, otherwise the fold stays flat (no edge found). */
-    val minTrainScore: Double = 1.0
+    val minTrainScore: Double = 1.0,
+    /**
+     * When set, the first test window starts at this candle index (training uses the [trainBars] candles
+     * before it). Used to evaluate only a locked hold-out region.
+     */
+    val firstTestStart: Int? = null
 ) {
     init {
         require(trainBars >= 100) { "trainBars too small" }
         require(testBars >= 20) { "testBars too small" }
+        require(firstTestStart == null || firstTestStart >= trainBars) { "firstTestStart must leave room for trainBars" }
     }
 }
 
@@ -83,7 +89,7 @@ class WalkForward(
         val allTrades = ArrayList<Trade>()
         val curve = ArrayList<Double>()
 
-        var start = 0
+        var start = config.firstTestStart?.let { it - train } ?: 0
         var foldIndex = 0
         while (start + train + test <= n) {
             val trainStart = start
