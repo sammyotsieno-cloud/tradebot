@@ -16,4 +16,5 @@ dependencyResolutionManagement {
 rootProject.name = "tradebot"
 
 include(":core")
+include(":cli")
 include(":app")
