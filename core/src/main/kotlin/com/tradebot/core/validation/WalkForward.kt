@@ -39,7 +39,9 @@ data class FoldResult<P>(
     val trainScore: Double,
     val trainStats: Stats?,
     val testStats: Stats?,
-    val testTrades: List<Trade>
+    val testTrades: List<Trade>,
+    /** Why candidates were kept or rejected on the training window. */
+    val diagnostics: OptimizerDiagnostics? = null
 )
 
 data class WalkForwardResult<P>(
@@ -89,7 +91,8 @@ class WalkForward(
             val testStart = trainEnd
             val testEnd = testStart + test
 
-            val best = optimizer.optimize(candles.subList(trainStart, trainEnd), candidates)
+            val outcome = optimizer.optimizeDetailed(candles.subList(trainStart, trainEnd), candidates)
+            val best = outcome.best
 
             if (best == null || best.score <= config.minTrainScore) {
                 folds.add(
@@ -99,7 +102,8 @@ class WalkForward(
                         trainScore = best?.score ?: Double.NaN,
                         trainStats = best?.stats,
                         testStats = null,
-                        testTrades = emptyList()
+                        testTrades = emptyList(),
+                        diagnostics = outcome.diagnostics
                     )
                 )
                 repeat(test) { curve.add(equity) }
@@ -125,7 +129,8 @@ class WalkForward(
                         trainScore = best.score,
                         trainStats = best.stats,
                         testStats = testStats,
-                        testTrades = trades
+                        testTrades = trades,
+                        diagnostics = outcome.diagnostics
                     )
                 )
                 allTrades.addAll(trades)

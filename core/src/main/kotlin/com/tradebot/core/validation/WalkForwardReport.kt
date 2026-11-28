@@ -27,6 +27,13 @@ object WalkForwardReport {
             if (f.params == null || ts == null) {
                 val score = if (f.trainScore.isNaN()) "none" else String.format(Locale.US, "%.2f", f.trainScore)
                 sb.appendLine("#${f.foldIndex} $range: FLAT (best train score $score)")
+                val d = f.diagnostics
+                if (d != null) {
+                    sb.appendLine(
+                        "    tested ${d.tested}: too few trades ${d.tooFewTrades}, too much drawdown ${d.tooMuchDrawdown}, " +
+                            "qualified ${d.qualified} (best qualified score must beat the minimum to trade)"
+                    )
+                }
             } else {
                 sb.appendLine(
                     String.format(
