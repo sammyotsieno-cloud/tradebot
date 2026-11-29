@@ -17,7 +17,6 @@ import com.tradebot.app.ui.Screen
 import com.tradebot.app.ui.SettingsScreen
 import com.tradebot.app.ui.dp
 import com.tradebot.app.ui.label
-import java.io.File
 
 /** Three tabs: Paper (fake-money account), Backtest (research), Settings. */
 class MainActivity : Activity() {
@@ -31,7 +30,8 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
 
         val settings = AppSettings(this)
-        val store = PaperStore(File(filesDir, "paper_state.txt")) { settings.startEquity }
+        val store = PaperUpdater.store(this)
+        BackgroundScheduler.apply(this, settings)
         screens += PaperScreen(this, settings, store)
         screens += BacktestScreen(this, settings)
         screens += SettingsScreen(this, settings, store)

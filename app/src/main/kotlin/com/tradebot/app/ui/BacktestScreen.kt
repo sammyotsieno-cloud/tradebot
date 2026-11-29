@@ -14,6 +14,9 @@ import com.tradebot.app.AppSettings
 import com.tradebot.core.backtest.BacktestConfig
 import com.tradebot.core.data.YahooRequest
 import com.tradebot.core.model.InstrumentSpec
+import com.tradebot.core.paper.PaperReplay
+import com.tradebot.core.paper.PaperReport
+import com.tradebot.core.paper.PaperSettings
 import com.tradebot.core.validation.PooledReport
 import com.tradebot.core.validation.StrategyCatalog
 import com.tradebot.core.validation.WalkForward
@@ -35,6 +38,7 @@ class BacktestScreen(
     private val output = activity.mono("Choose settings and tap Run.")
     private val description = activity.label("", 12f, color = Palette.muted)
     private val runButton: Button
+    private val replayButton: Button
     private var synced = false
 
     override val view: View get() = scroll
@@ -72,6 +76,17 @@ class BacktestScreen(
 
         runButton = activity.actionButton("Run backtest") { run() }
         column.addView(runButton)
+        replayButton = activity.actionButton("Replay as paper trading") { replay() }
+        column.addView(replayButton)
+        column.addView(
+            activity.label(
+                "Replay starts a fresh fake account about 1000 hourly bars (250 daily) ago and feeds it every bar since, " +
+                    "using the strategy's default settings, your costs and your risk limits. It rehearses the paper engine " +
+                    "on real history. It is not proof that a strategy works.",
+                12f, color = Palette.muted
+            )
+        )
+        column.addView(activity.spacer(12))
 
         val outCard = activity.card()
         outCard.addView(output)
@@ -114,6 +129,7 @@ class BacktestScreen(
         val slippage = settings.slippagePips
 
         runButton.isEnabled = false
+        replayButton.isEnabled = false
         output.text = "Downloading history and testing. This can take a minute on a phone..."
         thread {
             val text = try {
@@ -124,8 +140,59 @@ class BacktestScreen(
             activity.runOnUiThread {
                 output.text = text
                 runButton.isEnabled = true
+                replayButton.isEnabled = true
             }
         }
+    }
+
+    private fun replay() {
+        val symbol = symbolInput.text.toString().trim().uppercase()
+        if (symbol.isEmpty()) {
+            output.text = "Enter a symbol such as EURUSD."
+            return
+        }
+        val strategyName = strategySpinner.selectedItem as String
+        val interval = intervalSpinner.selectedItem as String
+        runButton.isEnabled = false
+        replayButton.isEnabled = false
+        output.text = "Downloading history and replaying..."
+        thread {
+            val text = try {
+                replayText(symbol, strategyName, interval)
+            } catch (e: Exception) {
+                "Replay failed: ${e.message}"
+            }
+            activity.runOnUiThread {
+                output.text = text
+                runButton.isEnabled = true
+                replayButton.isEnabled = true
+            }
+        }
+    }
+
+    private fun replayText(symbol: String, strategyName: String, interval: String): String {
+        val now = System.currentTimeMillis()
+        val candles = YahooRequest.closedOnly(AndroidFeed.fetch(symbol, interval, true), interval, now)
+        if (candles.isEmpty()) return "No price history was returned for $symbol."
+        val bars = if (interval == "1h") 1000 else 250
+        val paperSettings = PaperSettings(
+            strategy = strategyName,
+            symbols = listOf(symbol),
+            interval = interval,
+            spreadPips = settings.spreadPips,
+            slippagePips = settings.slippagePips,
+            limits = settings.toPaperSettings().limits
+        )
+        val result = PaperReplay.run(mapOf(symbol to candles), paperSettings, settings.startEquity, bars)
+        val first = candles[candles.size - bars]
+        val header = StringBuilder()
+        header.appendLine("REPLAY: $strategyName on $symbol, $interval bars")
+        header.appendLine("Started with ${money(settings.startEquity)} fake money before ${utcTime(first.time)}")
+        header.appendLine("Replayed ${result.barsReplayed} bars up to ${utcTime(candles.last().time)}")
+        header.appendLine("Costs: spread ${settings.spreadPips} + slippage ${settings.slippagePips} pips")
+        header.appendLine("This rehearses the machinery. It is not evidence of an edge.")
+        header.appendLine()
+        return header.toString() + PaperReport.format(result.state)
     }
 
     private fun backtest(symbol: String, strategyName: String, interval: String, spread: Double, slippage: Double): String {

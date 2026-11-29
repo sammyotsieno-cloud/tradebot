@@ -9,8 +9,11 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.Spinner
+import android.widget.Switch
 import android.widget.Toast
 import com.tradebot.app.AppSettings
+import com.tradebot.app.BackgroundScheduler
+import com.tradebot.app.PaperUpdater
 import com.tradebot.app.PaperStore
 import com.tradebot.core.validation.StrategyCatalog
 import java.util.Locale
@@ -34,6 +37,7 @@ class SettingsScreen(
     private val drawdownInput = EditText(activity)
     private val maxOpenInput = EditText(activity)
     private val equityInput = EditText(activity)
+    private val backgroundSwitch = Switch(activity)
 
     override val view: View get() = scroll
 
@@ -57,6 +61,17 @@ class SettingsScreen(
         trading.addView(activity.label("Starting fake equity (used when the account is created or reset)", 13f, color = Palette.muted))
         number(equityInput, false)
         trading.addView(equityInput)
+        backgroundSwitch.text = "Update automatically in the background"
+        trading.addView(activity.spacer(8))
+        trading.addView(backgroundSwitch)
+        trading.addView(
+            activity.label(
+                "Android chooses the exact time (about hourly for 1h bars, about every 6 hours for daily bars) and may " +
+                    "be late when the phone is idle or in battery saver. Late updates still process every bar in order, so " +
+                    "they change when you see a trade, not which trades happen.",
+                12f, color = Palette.muted
+            )
+        )
         column.addView(trading)
 
         val costs = activity.card()
@@ -130,6 +145,7 @@ class SettingsScreen(
         drawdownInput.setText(fmt(settings.maxDrawdownPct))
         maxOpenInput.setText(settings.maxOpenPositions.toString())
         equityInput.setText(String.format(Locale.US, "%.0f", settings.startEquity))
+        backgroundSwitch.isChecked = settings.backgroundUpdates
     }
 
     private fun fmt(v: Double): String = String.format(Locale.US, "%s", v)
@@ -172,7 +188,9 @@ class SettingsScreen(
             settings.maxDrawdownPct = drawdown!!
             settings.maxOpenPositions = maxOpen!!
             settings.startEquity = equity!!
-            Toast.makeText(activity, "Saved", Toast.LENGTH_SHORT).show()
+            settings.backgroundUpdates = backgroundSwitch.isChecked
+            val scheduleProblem = BackgroundScheduler.apply(activity, settings)
+            Toast.makeText(activity, scheduleProblem ?: "Saved", Toast.LENGTH_LONG).show()
         }
 
         if (changesData && store.exists()) {
@@ -195,7 +213,7 @@ class SettingsScreen(
             .setTitle("Reset paper account?")
             .setMessage("All paper trades and the kill-switch state will be deleted. This cannot be undone.")
             .setPositiveButton("Reset") { _, _ ->
-                store.delete()
+                PaperUpdater.withLock { store.delete() }
                 Toast.makeText(activity, "Paper account reset", Toast.LENGTH_SHORT).show()
             }
             .setNegativeButton("Cancel", null)

@@ -50,6 +50,18 @@ class AppSettings(context: Context) {
         get() = dbl("startEquity", 10_000.0)
         set(v) = put("startEquity", v.toString())
 
+    var backgroundUpdates: Boolean
+        get() = prefs.getBoolean("background", false)
+        set(v) = prefs.edit().putBoolean("background", v).apply()
+
+    /** When the background job last ran (epoch ms, 0 = never) and what it reported. */
+    val lastAutoRunMs: Long get() = prefs.getLong("lastAutoMs", 0L)
+    val lastAutoResult: String get() = str("lastAutoResult", "")
+
+    fun recordAutoRun(timeMs: Long, result: String) {
+        prefs.edit().putLong("lastAutoMs", timeMs).putString("lastAutoResult", result).apply()
+    }
+
     fun symbolList(): List<String> =
         symbols.split(',').map { it.trim().uppercase() }.filter { it.isNotEmpty() }
 

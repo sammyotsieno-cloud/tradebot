@@ -4,10 +4,9 @@ import android.app.Activity
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.ScrollView
-import com.tradebot.app.AndroidFeed
 import com.tradebot.app.AppSettings
 import com.tradebot.app.PaperStore
-import com.tradebot.core.paper.PaperSession
+import com.tradebot.app.PaperUpdater
 import com.tradebot.core.paper.PaperState
 import java.util.Locale
 import kotlin.concurrent.thread
@@ -97,6 +96,13 @@ class PaperScreen(
         column.addView(button)
         val msg = activity.card()
         msg.addView(activity.label(message, 13f))
+        val autoText = if (!settings.backgroundUpdates) "Background updates: off (turn on in Settings)" else {
+            val last = settings.lastAutoRunMs
+            "Background updates: on. " + if (last == 0L) "Not run yet." else
+                "Last automatic run ${utcTime(last)}: ${settings.lastAutoResult}"
+        }
+        msg.addView(activity.spacer(6))
+        msg.addView(activity.label(autoText, 12f, color = Palette.muted))
         column.addView(msg)
 
         // --- chart ---
@@ -195,19 +201,7 @@ class PaperScreen(
         message = "Updating..."
         render()
         thread {
-            val result: String = try {
-                val state = store.load()
-                val paperSettings = settings.toPaperSettings()
-                val summary = PaperSession.update(state, paperSettings, System.currentTimeMillis()) { symbol ->
-                    AndroidFeed.fetch(symbol, paperSettings.interval, false)
-                }
-                store.save(state)
-                val started = if (summary.initialisedSymbols.isEmpty()) "" else
-                    " Started watching ${summary.initialisedSymbols.joinToString(", ")}: trading starts with the next closed bar."
-                "Done. Processed ${summary.barsProcessed} new bar(s), ${summary.newTrades} trade(s) closed.$started"
-            } catch (e: Exception) {
-                "Update failed: ${e.message}. Nothing was changed."
-            }
+            val result = PaperUpdater.run(activity).message
             activity.runOnUiThread {
                 busy = false
                 message = result
