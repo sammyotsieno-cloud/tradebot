@@ -1,12 +1,12 @@
 job:     apk
 status:  success
-commit:  ef5100297405eaca5608ae7bedff1abe42934122
-message: Batch 8: icon, splash screen, background updates, replay
-run:     9
-time:    2026-11-29T13:32:17Z
+commit:  3df72a6768c774065a48dcec19d224b601c330bc
+message: Batch 9: ledger-paper design, plain-language screens, Home and Help tabs, notifications
+run:     10
+time:    2026-11-29T17:59:35Z
 
 ==== problems (first 80 matching lines)
-BUILD SUCCESSFUL in 36s
+BUILD SUCCESSFUL in 40s
 
 ==== last 120 lines
 Starting a Gradle Daemon (subsequent builds will be faster)
@@ -30,12 +30,12 @@ Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :app:javaPreCompileRelease FROM-CACHE
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseJniLibFolders
-> Task :app:processReleaseManifestForPackage
 > Task :app:checkReleaseDuplicateClasses
 > Task :app:desugarReleaseFileDependencies FROM-CACHE
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeExtDexRelease FROM-CACHE
 > Task :app:mergeReleaseArtProfile
+> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
@@ -72,7 +72,7 @@ Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :app:lintVitalReportRelease
 > Task :app:lintVitalRelease
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1795959098590.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1795975134951.json
 
-BUILD SUCCESSFUL in 36s
+BUILD SUCCESSFUL in 40s
 47 actionable tasks: 40 executed, 7 from cache
