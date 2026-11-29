@@ -1,26 +1,14 @@
 job:     test
 status:  success
-commit:  ef5100297405eaca5608ae7bedff1abe42934122
-message: Batch 8: icon, splash screen, background updates, replay
-run:     9
-time:    2026-11-29T13:30:48Z
+commit:  3df72a6768c774065a48dcec19d224b601c330bc
+message: Batch 9: ledger-paper design, plain-language screens, Home and Help tabs, notifications
+run:     10
+time:    2026-11-29T17:58:12Z
 
 ==== problems (first 80 matching lines)
-BUILD SUCCESSFUL in 30s
+BUILD SUCCESSFUL in 27s
 
 ==== last 120 lines
-
-IndicatorsTest > atrOfConstantRangeEqualsRange() PASSED
-
-IndicatorsTest > emaMatchesHandCalculation() PASSED
-
-IndicatorsTest > adxNeedsWarmupAndStaysInRange() PASSED
-
-IndicatorsTest > rsiOfFallingSeriesIs0() PASSED
-
-IndicatorsTest > rsiOfRisingSeriesIs100() PASSED
-
-IndicatorsTest > adxIsMaximalForSteadyTrend() PASSED
 
 IndicatorsTest > emaOfConstantSeriesIsConstant() PASSED
 
@@ -67,6 +55,18 @@ RiskGuardTest > blocksWhenHalted() PASSED
 RiskGuardTest > drawdownBreachIsMeasuredFromTheHighWaterMark() PASSED
 
 RiskGuardTest > blocksAtTheMaximumNumberOfPositions() PASSED
+
+PlainLanguageTest > nextChangeIsTheReopeningOrTheNextClose() PASSED
+
+PlainLanguageTest > pairNamesGetASlash() PASSED
+
+PlainLanguageTest > floatingProfitFollowsDirectionAndQuoteCurrency() PASSED
+
+PlainLanguageTest > verdictLevels() PASSED
+
+PlainLanguageTest > verdictNumbers() PASSED
+
+PlainLanguageTest > marketIsClosedOverTheWeekend() PASSED
 
 NewStrategiesTest > reversionSignalsLongWhenPriceReturnsInsideTheLowerBand() PASSED
 
@@ -125,7 +125,7 @@ WalkForwardTest > foldBoundariesNeverOverlapAndTradesStayInsideTheTestWindow() P
 WalkForwardTest > foldStaysFlatWhenNothingBeatsTheScoreThreshold() PASSED
 
 WalkForwardTest > earlierFoldsAreIdenticalWhenFutureDataIsAdded() PASSED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795959022820.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795975069621.json
 
-BUILD SUCCESSFUL in 30s
+BUILD SUCCESSFUL in 27s
 9 actionable tasks: 9 executed
