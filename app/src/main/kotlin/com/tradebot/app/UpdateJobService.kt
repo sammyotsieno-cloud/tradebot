@@ -4,14 +4,13 @@ import android.app.job.JobParameters
 import android.app.job.JobService
 import kotlin.concurrent.thread
 
-/** Runs one paper-trading update in the background when Android decides the time is right. */
+/** Runs one practice-account update in the background when Android decides the time is right. */
 class UpdateJobService : JobService() {
 
     override fun onStartJob(params: JobParameters): Boolean {
         val app = applicationContext
         thread {
-            val outcome = PaperUpdater.run(app)
-            AppSettings(app).recordAutoRun(System.currentTimeMillis(), outcome.message)
+            PaperUpdater.run(app, auto = true)
             jobFinished(params, false)
         }
         return true

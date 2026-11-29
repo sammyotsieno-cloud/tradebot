@@ -54,12 +54,25 @@ class AppSettings(context: Context) {
         get() = prefs.getBoolean("background", false)
         set(v) = prefs.edit().putBoolean("background", v).apply()
 
-    /** When the background job last ran (epoch ms, 0 = never) and what it reported. */
-    val lastAutoRunMs: Long get() = prefs.getLong("lastAutoMs", 0L)
-    val lastAutoResult: String get() = str("lastAutoResult", "")
+    var notificationsEnabled: Boolean
+        get() = prefs.getBoolean("notify", true)
+        set(v) = prefs.edit().putBoolean("notify", v).apply()
 
-    fun recordAutoRun(timeMs: Long, result: String) {
-        prefs.edit().putLong("lastAutoMs", timeMs).putString("lastAutoResult", result).apply()
+    var userName: String
+        get() = str("userName", "")
+        set(v) = put("userName", v)
+
+    var welcomed: Boolean
+        get() = prefs.getBoolean("welcomed", false)
+        set(v) = prefs.edit().putBoolean("welcomed", v).apply()
+
+    /** The most recent market check, by hand or in the background (epoch ms, 0 = never). */
+    val lastCheckMs: Long get() = prefs.getLong("lastCheckMs", 0L)
+    val lastCheckResult: String get() = str("lastCheckResult", "")
+    val lastCheckAuto: Boolean get() = prefs.getBoolean("lastCheckAuto", false)
+
+    fun recordCheck(timeMs: Long, result: String, auto: Boolean) {
+        prefs.edit().putLong("lastCheckMs", timeMs).putString("lastCheckResult", result).putBoolean("lastCheckAuto", auto).apply()
     }
 
     fun symbolList(): List<String> =
