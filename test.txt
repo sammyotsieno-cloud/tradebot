@@ -1,37 +1,131 @@
 job:     test
 status:  success
-commit:  90e130b1c67945f944ff42f903ef8375e8b52bd1
-message: CI: publish build results to the ci-log branch
-run:     8
-time:    2026-11-29T09:08:47Z
+commit:  ef5100297405eaca5608ae7bedff1abe42934122
+message: Batch 8: icon, splash screen, background updates, replay
+run:     9
+time:    2026-11-29T13:30:48Z
 
 ==== problems (first 80 matching lines)
-BUILD SUCCESSFUL in 13s
+BUILD SUCCESSFUL in 30s
 
 ==== last 120 lines
-Starting a Gradle Daemon (subsequent builds will be faster)
-> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :core:compileKotlin FROM-CACHE
-> Task :core:compileJava NO-SOURCE
-> Task :core:processResources NO-SOURCE
-> Task :core:classes UP-TO-DATE
-> Task :core:jar
-> Task :core:compileTestKotlin FROM-CACHE
-> Task :core:compileTestJava NO-SOURCE
-> Task :core:processTestResources NO-SOURCE
-> Task :core:testClasses UP-TO-DATE
-> Task :core:test FROM-CACHE
-> Task :cli:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :cli:compileKotlin FROM-CACHE
-> Task :cli:compileJava NO-SOURCE
-> Task :cli:processResources NO-SOURCE
-> Task :cli:classes UP-TO-DATE
-> Task :cli:jar
-> Task :cli:startScripts
-> Task :cli:distTar
-> Task :cli:distZip
-> Task :cli:assemble
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795943318850.json
 
-BUILD SUCCESSFUL in 13s
-9 actionable tasks: 5 executed, 4 from cache
+IndicatorsTest > atrOfConstantRangeEqualsRange() PASSED
+
+IndicatorsTest > emaMatchesHandCalculation() PASSED
+
+IndicatorsTest > adxNeedsWarmupAndStaysInRange() PASSED
+
+IndicatorsTest > rsiOfFallingSeriesIs0() PASSED
+
+IndicatorsTest > rsiOfRisingSeriesIs100() PASSED
+
+IndicatorsTest > adxIsMaximalForSteadyTrend() PASSED
+
+IndicatorsTest > emaOfConstantSeriesIsConstant() PASSED
+
+PaperAccountTest > killSwitchHaltsTradingAfterALargeDrawdown() PASSED
+
+PaperAccountTest > dailyLossLimitIgnoresSignalsForTheRestOfTheDay() PASSED
+
+PaperAccountTest > paperEngineReproducesTheBacktestExactly() PASSED
+
+PaperReplayTest > tooLittleHistoryIsRejected() PASSED
+
+PaperReplayTest > replayMatchesRunningTheLiveUpdateOneBarAtATime() PASSED
+
+PaperReplayTest > missingSymbolIsRejected() PASSED
+
+PaperRunnerTest > firstRunOnlyInitialisesAndNeverTradesHistory() PASSED
+
+PaperRunnerTest > laterRunsProcessOnlyNewBarsAndAreIdempotent() PASSED
+
+PaperRunnerTest > stateSurvivesSavingAndLoadingBetweenRuns() PASSED
+
+PaperSessionTest > dollarBasePairsGetAnApproximateConversionRate() PASSED
+
+PaperSessionTest > unknownStrategyIsRejectedBeforeAnythingHappens() PASSED
+
+PaperSessionTest > firstUpdateInitialisesThenLaterUpdatesProcessNewBars() PASSED
+
+PaperSessionTest > aFailedFetchLeavesTheAccountUntouched() PASSED
+
+PaperStateCodecTest > rejectsCorruptLines() PASSED
+
+PaperStateCodecTest > rejectsFilesThatAreNotPaperStates() PASSED
+
+PaperStateCodecTest > roundTripKeepsEverything() PASSED
+
+RiskGuardTest > allowsEntryWhenEverythingIsFine() PASSED
+
+RiskGuardTest > blocksAfterTheDailyLossLimit() PASSED
+
+RiskGuardTest > invalidLimitsAreRejected() PASSED
+
+RiskGuardTest > blocksWhenHalted() PASSED
+
+RiskGuardTest > drawdownBreachIsMeasuredFromTheHighWaterMark() PASSED
+
+RiskGuardTest > blocksAtTheMaximumNumberOfPositions() PASSED
+
+NewStrategiesTest > reversionSignalsLongWhenPriceReturnsInsideTheLowerBand() PASSED
+
+NewStrategiesTest > breakoutHasNoLookahead() PASSED
+
+NewStrategiesTest > breakoutSignalsLongOnFreshUpsideBreakout() PASSED
+
+NewStrategiesTest > reversionHasNoLookahead() PASSED
+
+NoLookaheadTest > signalsDoNotChangeWhenFutureBarsAreAdded() PASSED
+
+BootstrapTest > sameSeedGivesSameResult() PASSED
+
+BootstrapTest > constantLossesGiveANegativeInterval() PASSED
+
+BootstrapTest > balancedWinsAndLossesIncludeZero() PASSED
+
+BootstrapTest > constantWinsGiveACollapsedPositiveInterval() PASSED
+
+BootstrapTest > tooFewTradesGivesNoResult() PASSED
+
+FirstTestStartTest > foldsStartAtTheRequestedIndexAndTradeOnlyThere() PASSED
+
+FirstTestStartTest > firstTestStartMustLeaveRoomForTraining() PASSED
+
+FirstTestStartTest > defaultBehaviourIsUnchanged() PASSED
+
+ObjectivesTest > sqnIsHugeForPerfectlyConsistentWinsAndNegativeForConsistentLosses() PASSED
+
+ObjectivesTest > sqnMatchesHandCalculation() PASSED
+
+ObjectivesTest > sqnIsZeroForBreakEvenAndForTooFewTrades() PASSED
+
+OptimizerTest > rejectsCandidatesWithTooFewTrades() PASSED
+
+OptimizerTest > rejectsCandidatesWithTooMuchDrawdown() PASSED
+
+OptimizerTest > picksTheCandidateThatActuallyWins() PASSED
+
+StrategyCatalogTest > everyNameHasAStrategyAGridAndADescription() PASSED
+
+StrategyCatalogTest > unknownNamesAreRejected() PASSED
+
+StrategyGridsTest > breakoutGridHasFortyEightCandidates() PASSED
+
+StrategyGridsTest > reversionGridHasThirtyTwoCandidates() PASSED
+
+StrategyGridsTest > optimizerDiagnosticsAddUp() PASSED
+
+TrendPullbackGridTest > invalidEmaPairsAreSkipped() PASSED
+
+TrendPullbackGridTest > defaultGridHasSixtyFourValidCandidates() PASSED
+
+WalkForwardTest > foldBoundariesNeverOverlapAndTradesStayInsideTheTestWindow() PASSED
+
+WalkForwardTest > foldStaysFlatWhenNothingBeatsTheScoreThreshold() PASSED
+
+WalkForwardTest > earlierFoldsAreIdenticalWhenFutureDataIsAdded() PASSED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795959022820.json
+
+BUILD SUCCESSFUL in 30s
+9 actionable tasks: 9 executed
