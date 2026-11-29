@@ -1,0 +1,37 @@
+job:     test
+status:  success
+commit:  90e130b1c67945f944ff42f903ef8375e8b52bd1
+message: CI: publish build results to the ci-log branch
+run:     8
+time:    2026-11-29T09:08:47Z
+
+==== problems (first 80 matching lines)
+BUILD SUCCESSFUL in 13s
+
+==== last 120 lines
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compileKotlin FROM-CACHE
+> Task :core:compileJava NO-SOURCE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar
+> Task :core:compileTestKotlin FROM-CACHE
+> Task :core:compileTestJava NO-SOURCE
+> Task :core:processTestResources NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+> Task :core:test FROM-CACHE
+> Task :cli:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :cli:compileKotlin FROM-CACHE
+> Task :cli:compileJava NO-SOURCE
+> Task :cli:processResources NO-SOURCE
+> Task :cli:classes UP-TO-DATE
+> Task :cli:jar
+> Task :cli:startScripts
+> Task :cli:distTar
+> Task :cli:distZip
+> Task :cli:assemble
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795943318850.json
+
+BUILD SUCCESSFUL in 13s
+9 actionable tasks: 5 executed, 4 from cache
