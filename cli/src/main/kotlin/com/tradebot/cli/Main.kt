@@ -39,6 +39,8 @@ private val USAGE = """
 
     merge joins several CSV files (for example one per year) into one sorted file without duplicates.
 
+    paper starts or continues PAPER trading with fake money. See: paper --help
+
     Examples:
       --random
       --strategy breakout ~/data/EURUSD_h1.csv ~/data/GBPUSD_h1.csv
@@ -157,6 +159,10 @@ fun main(args: Array<String>) {
     try {
         if (args[0] == "merge") {
             merge(args.drop(1))
+            return
+        }
+        if (args[0] == "paper") {
+            PaperCommand.run(args.drop(1))
             return
         }
 
