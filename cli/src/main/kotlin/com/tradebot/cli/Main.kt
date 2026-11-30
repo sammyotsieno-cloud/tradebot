@@ -43,6 +43,9 @@ private val USAGE = """
 
     Candle data tools: inspect-ticks, import-ticks, data-check, data-compare. See: import-ticks --help
 
+    observe describes a market and tests simple patterns against the trading cost. See: observe --help
+    weekday-test checks ONE pre-chosen weekday rule on fresh data. See: weekday-test --help
+
     Examples:
       --random
       --strategy breakout ~/data/EURUSD_h1.csv ~/data/GBPUSD_h1.csv
@@ -169,6 +172,14 @@ fun main(args: Array<String>) {
         }
         if (args[0] in DataCommand.COMMANDS) {
             DataCommand.run(args[0], args.drop(1))
+            return
+        }
+        if (args[0] == "observe") {
+            ObserveCommand.run(args.drop(1))
+            return
+        }
+        if (args[0] == "weekday-test") {
+            ObserveCommand.runWeekday(args.drop(1))
             return
         }
 
