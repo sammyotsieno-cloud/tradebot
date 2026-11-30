@@ -1,12 +1,12 @@
 job:     test
 status:  success
-commit:  a3511ae1c4f07806f10b9c538445710121a5a488
-message: Batch 11: plain-language explainer on the Practice screen
-run:     11
-time:    2026-11-30T06:19:54Z
+commit:  3b5f87bae70d7bfd1a1d383ea5e965804b120d4a
+message: Importer, market observation report, pre-registered weekday test
+run:     12
+time:    2026-11-30T20:17:07Z
 
 ==== problems (first 80 matching lines)
-BUILD SUCCESSFUL in 26s
+BUILD SUCCESSFUL in 21s
 
 ==== last 120 lines
 
@@ -125,7 +125,7 @@ WalkForwardTest > foldBoundariesNeverOverlapAndTradesStayInsideTheTestWindow() P
 WalkForwardTest > foldStaysFlatWhenNothingBeatsTheScoreThreshold() PASSED
 
 WalkForwardTest > earlierFoldsAreIdenticalWhenFutureDataIsAdded() PASSED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796019571490.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796069809042.json
 
-BUILD SUCCESSFUL in 26s
+BUILD SUCCESSFUL in 21s
 9 actionable tasks: 9 executed
