@@ -303,7 +303,7 @@ class SettingsScreen(
             settings.backgroundUpdates = backgroundSwitch.isChecked
             settings.notificationsEnabled = notifySwitch.isChecked
             val scheduleProblem = BackgroundScheduler.apply(activity, settings)
-            Toast.makeText(activity, scheduleProblem ?: "Saved", Toast.LENGTH_LONG).show()
+            Toast.makeText(activity, if (scheduleProblem == null) "Saved" else "Saved, but " + scheduleProblem, Toast.LENGTH_LONG).show()
         }
 
         if (changesData && store.exists()) {
