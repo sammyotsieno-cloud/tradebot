@@ -41,6 +41,8 @@ private val USAGE = """
 
     paper starts or continues PAPER trading with fake money. See: paper --help
 
+    Candle data tools: inspect-ticks, import-ticks, data-check, data-compare. See: import-ticks --help
+
     Examples:
       --random
       --strategy breakout ~/data/EURUSD_h1.csv ~/data/GBPUSD_h1.csv
@@ -163,6 +165,10 @@ fun main(args: Array<String>) {
         }
         if (args[0] == "paper") {
             PaperCommand.run(args.drop(1))
+            return
+        }
+        if (args[0] in DataCommand.COMMANDS) {
+            DataCommand.run(args[0], args.drop(1))
             return
         }
 

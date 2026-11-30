@@ -11,7 +11,9 @@ import com.tradebot.app.PaperUpdater
 import com.tradebot.core.model.Side
 import com.tradebot.core.paper.PaperState
 import com.tradebot.core.paper.PaperReport
+import com.tradebot.core.plain.MarketHours
 import com.tradebot.core.plain.PlainText
+import com.tradebot.core.plain.TradeExplainer
 import com.tradebot.core.plain.Valuation
 import java.util.Locale
 import kotlin.concurrent.thread
@@ -64,6 +66,27 @@ class PracticeScreen(
         val initial = state.equity - closedPnl
         val status = statusInfo(state, settings, now)
 
+        val barWord = if (settings.interval == "1d") "day" else "hour"
+
+        // --- what is happening right now, in plain words ---
+        val nowCard = activity.pageCard()
+        nowCard.addView(activity.heading("What's happening right now"))
+        val summary = TradeExplainer.nowSummary(state, settings.symbolList(), MarketHours.status(now).open, barWord)
+        summary.forEachIndexed { i, line ->
+            if (i > 0) nowCard.addView(activity.spacer(8))
+            nowCard.addView(activity.label(line, 15f))
+        }
+        nowCard.addView(activity.spacer(6))
+        val words = LinearLayout(activity)
+        words.orientation = LinearLayout.VERTICAL
+        for ((term, meaning) in TradeExplainer.glossary) {
+            words.addView(activity.label(term, 14f, true, Palette.accent))
+            words.addView(activity.caption(meaning))
+            words.addView(activity.spacer(6))
+        }
+        nowCard.addView(activity.collapsible("What do these words mean?", words))
+        column.addView(nowCard)
+
         // --- balance ---
         val balance = activity.pageCard()
         val top = activity.row()
@@ -109,7 +132,6 @@ class PracticeScreen(
         if (state.positions.isEmpty() && state.pending.isEmpty()) {
             open.addView(activity.caption("None right now. The bot only opens a trade when its rules see a setup."))
         }
-        val barWord = if (settings.interval == "1d") "day" else "hour"
         for ((symbol, p) in state.positions) {
             val last = state.lastPrice[symbol]
             val floating = if (last != null) Valuation.floatingPnl(symbol, p, last) else 0.0
@@ -125,11 +147,17 @@ class PracticeScreen(
                 )
             )
             open.addView(head)
-            open.addView(activity.caption("${PlainText.sideMeaning(p.side).replaceFirstChar { it.uppercase() }}. Opened ${localTime(p.entryTime)}, open for ${p.barsHeld} ${barWord}(s)."))
+            open.addView(activity.caption("${PlainText.sideMeaning(p.side).replaceFirstChar { it.uppercase() }}. Opened ${localTime(p.entryTime)}, open for ${TradeExplainer.plural(p.barsHeld, barWord)}."))
             open.addView(
                 activity.caption(
                     "Got in at ${priceText(symbol, p.entryPrice)}.  Safety exit at ${priceText(symbol, p.stopPrice)}.  " +
                         "Profit goal at ${priceText(symbol, p.targetPrice)}."
+                )
+            )
+            open.addView(
+                activity.caption(
+                    "Risking about ${TradeExplainer.dollars(TradeExplainer.lossAtStop(symbol, p))} to try to make about " +
+                        "${TradeExplainer.dollars(TradeExplainer.gainAtGoal(symbol, p))}."
                 )
             )
             open.addView(activity.divider())
