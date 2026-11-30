@@ -1,12 +1,12 @@
 job:     apk
 status:  success
-commit:  a3511ae1c4f07806f10b9c538445710121a5a488
-message: Batch 11: plain-language explainer on the Practice screen
-run:     11
-time:    2026-11-30T06:21:26Z
+commit:  3b5f87bae70d7bfd1a1d383ea5e965804b120d4a
+message: Importer, market observation report, pre-registered weekday test
+run:     12
+time:    2026-11-30T20:18:38Z
 
 ==== problems (first 80 matching lines)
-BUILD SUCCESSFUL in 51s
+BUILD SUCCESSFUL in 40s
 
 ==== last 120 lines
 Starting a Gradle Daemon (subsequent builds will be faster)
@@ -31,24 +31,24 @@ Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseJniLibFolders
 > Task :app:processReleaseManifestForPackage
+> Task :app:checkReleaseDuplicateClasses
 > Task :app:desugarReleaseFileDependencies FROM-CACHE
 > Task :app:mergeReleaseStartupProfile
-> Task :app:checkReleaseDuplicateClasses
-> Task :app:mergeReleaseArtProfile
 > Task :app:mergeExtDexRelease FROM-CACHE
+> Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets FROM-CACHE
 > Task :app:extractReleaseVersionControlInfo
-> Task :app:processReleaseResources
 > Task :app:collectReleaseDependencies
+> Task :app:processReleaseResources
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
-> Task :app:optimizeReleaseResources
 > Task :app:writeReleaseSigningConfigVersions
+> Task :app:optimizeReleaseResources
 > Task :core:compileKotlin
 > Task :core:compileJava NO-SOURCE
 > Task :core:classes UP-TO-DATE
@@ -60,7 +60,7 @@ Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :app:compileReleaseKotlin
 > Task :app:compileReleaseJavaWithJavac NO-SOURCE
 > Task :app:generateReleaseLintVitalReportModel
-> Task :app:dexBuilderRelease
+> Task :app:dexBuilderRelease FROM-CACHE
 > Task :app:mergeReleaseGlobalSynthetics FROM-CACHE
 > Task :app:processReleaseJavaRes
 > Task :app:mergeReleaseJavaResource
@@ -72,7 +72,7 @@ Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :app:lintVitalReportRelease
 > Task :app:lintVitalRelease
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796019635950.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796069876003.json
 
-BUILD SUCCESSFUL in 51s
-47 actionable tasks: 36 executed, 11 from cache
+BUILD SUCCESSFUL in 40s
+47 actionable tasks: 35 executed, 12 from cache
