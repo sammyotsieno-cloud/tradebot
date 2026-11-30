@@ -1,12 +1,12 @@
 job:     apk
 status:  success
-commit:  3df72a6768c774065a48dcec19d224b601c330bc
-message: Batch 9: ledger-paper design, plain-language screens, Home and Help tabs, notifications
-run:     10
-time:    2026-11-29T17:59:35Z
+commit:  a3511ae1c4f07806f10b9c538445710121a5a488
+message: Batch 11: plain-language explainer on the Practice screen
+run:     11
+time:    2026-11-30T06:21:26Z
 
 ==== problems (first 80 matching lines)
-BUILD SUCCESSFUL in 40s
+BUILD SUCCESSFUL in 51s
 
 ==== last 120 lines
 Starting a Gradle Daemon (subsequent builds will be faster)
@@ -19,23 +19,23 @@ Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :app:checkReleaseAarMetadata
 > Task :app:generateReleaseResValues FROM-CACHE
 > Task :app:mapReleaseSourceSetPaths
-> Task :app:generateReleaseResources
-> Task :app:packageReleaseResources
-> Task :app:mergeReleaseResources
+> Task :app:generateReleaseResources FROM-CACHE
+> Task :app:mergeReleaseResources FROM-CACHE
+> Task :app:packageReleaseResources FROM-CACHE
+> Task :app:parseReleaseLocalResources FROM-CACHE
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease FROM-CACHE
-> Task :app:parseReleaseLocalResources
 > Task :app:processReleaseMainManifest
 > Task :app:processReleaseManifest
 > Task :app:javaPreCompileRelease FROM-CACHE
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseJniLibFolders
-> Task :app:checkReleaseDuplicateClasses
+> Task :app:processReleaseManifestForPackage
 > Task :app:desugarReleaseFileDependencies FROM-CACHE
 > Task :app:mergeReleaseStartupProfile
-> Task :app:mergeExtDexRelease FROM-CACHE
+> Task :app:checkReleaseDuplicateClasses
 > Task :app:mergeReleaseArtProfile
-> Task :app:processReleaseManifestForPackage
+> Task :app:mergeExtDexRelease FROM-CACHE
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
@@ -46,8 +46,8 @@ Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
-> Task :app:optimizeReleaseResources
 > Task :app:writeReleaseAppMetadata
+> Task :app:optimizeReleaseResources
 > Task :app:writeReleaseSigningConfigVersions
 > Task :core:compileKotlin
 > Task :core:compileJava NO-SOURCE
@@ -72,7 +72,7 @@ Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :app:lintVitalReportRelease
 > Task :app:lintVitalRelease
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1795975134951.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796019635950.json
 
-BUILD SUCCESSFUL in 40s
-47 actionable tasks: 40 executed, 7 from cache
+BUILD SUCCESSFUL in 51s
+47 actionable tasks: 36 executed, 11 from cache
