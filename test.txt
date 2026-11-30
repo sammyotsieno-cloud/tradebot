@@ -1,24 +1,14 @@
 job:     test
 status:  success
-commit:  3df72a6768c774065a48dcec19d224b601c330bc
-message: Batch 9: ledger-paper design, plain-language screens, Home and Help tabs, notifications
-run:     10
-time:    2026-11-29T17:58:12Z
+commit:  a3511ae1c4f07806f10b9c538445710121a5a488
+message: Batch 11: plain-language explainer on the Practice screen
+run:     11
+time:    2026-11-30T06:19:54Z
 
 ==== problems (first 80 matching lines)
-BUILD SUCCESSFUL in 27s
+BUILD SUCCESSFUL in 26s
 
 ==== last 120 lines
-
-IndicatorsTest > emaOfConstantSeriesIsConstant() PASSED
-
-PaperAccountTest > killSwitchHaltsTradingAfterALargeDrawdown() PASSED
-
-PaperAccountTest > dailyLossLimitIgnoresSignalsForTheRestOfTheDay() PASSED
-
-PaperAccountTest > paperEngineReproducesTheBacktestExactly() PASSED
-
-PaperReplayTest > tooLittleHistoryIsRejected() PASSED
 
 PaperReplayTest > replayMatchesRunningTheLiveUpdateOneBarAtATime() PASSED
 
@@ -67,6 +57,16 @@ PlainLanguageTest > verdictLevels() PASSED
 PlainLanguageTest > verdictNumbers() PASSED
 
 PlainLanguageTest > marketIsClosedOverTheWeekend() PASSED
+
+TradeExplainerTest > lossAndGainAreInDollars() PASSED
+
+TradeExplainerTest > openTradesAreSummarisedAndTotalled() PASSED
+
+TradeExplainerTest > pluralAndMoneyFormatting() PASSED
+
+TradeExplainerTest > tradeSentenceNamesTheBetAndTheMoney() PASSED
+
+TradeExplainerTest > emptyAccountIsExplained() PASSED
 
 NewStrategiesTest > reversionSignalsLongWhenPriceReturnsInsideTheLowerBand() PASSED
 
@@ -125,7 +125,7 @@ WalkForwardTest > foldBoundariesNeverOverlapAndTradesStayInsideTheTestWindow() P
 WalkForwardTest > foldStaysFlatWhenNothingBeatsTheScoreThreshold() PASSED
 
 WalkForwardTest > earlierFoldsAreIdenticalWhenFutureDataIsAdded() PASSED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1795975069621.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796019571490.json
 
-BUILD SUCCESSFUL in 27s
+BUILD SUCCESSFUL in 26s
 9 actionable tasks: 9 executed
